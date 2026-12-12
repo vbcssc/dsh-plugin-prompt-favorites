@@ -1,0 +1,10 @@
+# Bundle layer: insert this plugin's row into the composed tree.
+#
+# When this package is listed in a profile's `dsh.profile.bundles`, the assembler
+# reads this layer and inserts the row below into the root entry table. The Host
+# half is loaded from the row, and client-modules then follows the `dsh.client`
+# declaration in package.json to ./lib/client.js and serves it to the browser.
+- insert:
+    - id: prompt-favorites
+      name: dsh-plugin-prompt-favorites
+      config: {}
