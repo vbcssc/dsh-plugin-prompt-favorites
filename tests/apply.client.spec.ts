@@ -3,8 +3,8 @@
  * The plugin's registrations, and their removal when the plugin goes.
  *
  * The tab registry, slot registry, locale registry, and Session roster are
- * recorders: what matters here is what was handed to them — the tab type and
- * guide card, the page body under the type's id, the collection and composer
+ * recorders: what matters here is what was handed to them — the tab type, the
+ * More menu row, the page body under the type's id, the collection and composer
  * bridge the body receives — and that every registration is gone after dispose,
  * which is what makes a reload safe.
  */
@@ -14,14 +14,16 @@ import type { SidebarRightTabDefinition } from '@deepseek-ai/dsh-client-ui-sideb
 import type { SessionId } from '@deepseek-ai/dsh-session/types'
 import { PROMPT_FAVORITES_ID, PROMPT_FAVORITES_KIND } from '../src/client/definition.tsx'
 import { apply, inject } from '../src/client/index.ts'
+import { MoreMenuRow } from '../src/client/MoreMenuRow.tsx'
 import type { PromptFavoritesInjected } from '../src/client/PromptFavoritesBody.tsx'
 import { PromptFavoritesBody } from '../src/client/PromptFavoritesBody.tsx'
 
 interface Recorded {
   name: string
-  key: string
+  key?: string
+  id?: string
   locale: string
-  inject: (() => PromptFavoritesInjected) | undefined
+  inject: (() => unknown) | undefined
   component: unknown
 }
 
@@ -60,31 +62,54 @@ async function boot() {
   const input = { state: { getSnapshot: () => ({ draft: 'Existing draft' }) }, setDraft, focus }
   const scope = { get: (name: string) => name === 'conversation' ? { input: { for: () => input } } : undefined }
   const sessions = { scope: vi.fn(() => scope) }
+  const openTab = vi.fn()
+  ctx.provide('sidebarRight', { openTab } as never)
   ctx.provide('sidebarRightTabs', tabs as never)
   ctx.provide('slots', slots as never)
   ctx.provide('locale', locale as never)
   ctx.provide('sessions', sessions as never)
   const fiber = ctx.plugin({ inject: [...inject], apply })
   await fiber.await()
-  return { tabs, definitions, registered, dictionaries, sessions, setDraft, focus, fiber, slots }
+  return { tabs, definitions, registered, dictionaries, sessions, setDraft, focus, fiber, slots, openTab }
 }
 
 describe('prompt favorites plugin', () => {
-  it('registers the type, its guide card, the page body, and the stylesheet', async () => {
+  it('registers the type, the More menu row, the page body, and the stylesheet', async () => {
     const h = await boot()
     try {
       const definition = h.tabs.get(PROMPT_FAVORITES_KIND)
       expect(definition?.id).toBe(PROMPT_FAVORITES_ID)
       expect(definition?.priority).toBeUndefined()
-      expect(definition?.guide?.map(entry => entry.order)).toEqual([40])
+      expect(definition?.guide).toBeUndefined()
       expect(h.dictionaries.size).toBe(1)
       expect(h.dictionaries.get('promptFavorites')).toMatchObject({ zh: expect.any(Object), en: expect.any(Object) })
       expect(h.slots.inject).toHaveBeenCalledWith('sidebar.right.pane.tab', expect.any(Function))
+      expect(h.slots.inject).toHaveBeenCalledWith('sidebar.right.tab.guide.actions', expect.any(Function))
+      expect(h.slots.inject).toHaveBeenCalledWith('conversation.session.header.views.actions', expect.any(Function))
       const page = h.registered.find(entry => entry.name === 'sidebar.right.pane.tab')
       expect(page?.key).toBe(PROMPT_FAVORITES_ID)
       expect(page?.locale).toBe('promptFavorites')
       expect(page?.component).toBe(PromptFavoritesBody)
+      const rows = h.registered.filter(entry => entry.component === MoreMenuRow)
+      expect(rows).toHaveLength(2)
+      for (const row of rows) {
+        expect(row.id).toBe(PROMPT_FAVORITES_ID)
+        expect(row.locale).toBe('promptFavorites')
+      }
       expect(document.getElementById('dsh-plugin-prompt-favorites-styles')).not.toBeNull()
+    } finally { await h.fiber.dispose() }
+  })
+
+  it('opens the page from either More menu row', async () => {
+    const h = await boot()
+    try {
+      const rows = h.registered.filter(entry => entry.component === MoreMenuRow)
+      expect(rows).toHaveLength(2)
+      for (const row of rows) {
+        ;(row.inject!() as { openFavorites: () => void }).openFavorites()
+      }
+      expect(h.openTab).toHaveBeenCalledTimes(2)
+      expect(h.openTab).toHaveBeenCalledWith(PROMPT_FAVORITES_KIND)
     } finally { await h.fiber.dispose() }
   })
 
@@ -92,7 +117,7 @@ describe('prompt favorites plugin', () => {
     const h = await boot()
     try {
       const page = h.registered.find(entry => entry.name === 'sidebar.right.pane.tab')!
-      const face = page.inject!()
+      const face = page.inject!() as PromptFavoritesInjected
       expect(face.hooks.favorites.getSnapshot().items).toEqual([])
       face.addFavorite({ title: '', text: 'First line\nsecond' })
       expect(face.hooks.favorites.getSnapshot().items.map(item => item.title)).toEqual(['First line'])
@@ -113,7 +138,7 @@ describe('prompt favorites plugin', () => {
     try {
       h.sessions.scope.mockReturnValue(undefined)
       const page = h.registered.find(entry => entry.name === 'sidebar.right.pane.tab')!
-      expect(page.inject!().fillDraft(SESSION, 'Text')).toBe(false)
+      expect((page.inject!() as PromptFavoritesInjected).fillDraft(SESSION, 'Text')).toBe(false)
     } finally { await h.fiber.dispose() }
   })
 

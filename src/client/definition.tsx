@@ -1,6 +1,5 @@
-/** Static tab type and guide declaration of the prompt favorites page. */
+/** Static tab type declaration of the prompt favorites page. */
 import type { TranslateNS } from '@deepseek-ai/dsh-client-locale/client'
-import { IconSaveOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
 import type { SidebarRightTabDefinition } from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
 import type {} from './locales.ts'
 
@@ -11,8 +10,10 @@ export const PROMPT_FAVORITES_KIND = 'prompt-favorites'
 export const PROMPT_FAVORITES_ID = 'dsh-plugin-prompt-favorites'
 
 /**
- * Declare the tab type: its name and the guide card that opens it with no
- * Session address.
+ * Declare the tab type: its name, opened by kind with no Session address.
+ *
+ * The type contributes no guide card: the start page keeps its own cards, and
+ * this page is reached from the guide's More menu instead.
  *
  * The band is left at its default, `extension`: this type ships outside the
  * product, so it declares nothing and outranks no viewer it did not replace.
@@ -24,12 +25,6 @@ export function promptFavoritesDefinition(t: TranslateNS<'promptFavorites'>): Si
     id: PROMPT_FAVORITES_ID,
     kind: PROMPT_FAVORITES_KIND,
     title: () => t('type.label'),
-    guide: [{
-      id: 'saved',
-      order: 40,
-      title: () => t('guide.title'),
-      description: () => t('guide.description'),
-      icon: IconSaveOutlineRegular,
-    }],
   }
 }
+

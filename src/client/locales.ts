@@ -9,7 +9,7 @@ import type {} from '@deepseek-ai/dsh-client-ui-slots'
 
 declare module '@deepseek-ai/dsh-client-ui-slots' {
   interface LocaleNamespaceMap {
-    /** Saved-prompt page copy: tab name, guide card, search, editor, and row actions. */
+    /** Saved-prompt page copy: tab name, More menu row, search, editor, and row actions. */
     promptFavorites: PromptFavoritesKey
   }
 }
@@ -20,8 +20,6 @@ export const NS = 'promptFavorites'
 /** Simplified Chinese dictionary and key-set source of truth. */
 export const zh = {
   "type.label": "提示词收藏",
-  "guide.title": "提示词收藏",
-  "guide.description": "保存常用提示词，一键填回输入框",
   "search.label": "搜索收藏的提示词",
   "search.placeholder": "搜索标题或内容",
   "new": "新建收藏",
@@ -54,8 +52,6 @@ export type PromptFavoritesKey = keyof typeof zh
 /** English dictionary, checked against the English keys. */
 export const en = {
   "type.label": "Prompt favorites",
-  "guide.title": "Prompt favorites",
-  "guide.description": "Save the prompts you reuse and fill them back in",
   "search.label": "Search saved prompts",
   "search.placeholder": "Search title or text",
   "new": "New favorite",
@@ -85,8 +81,6 @@ export const en = {
 /** Japanese dictionary, checked against the English keys. */
 export const ja = {
   "type.label": "プロンプト集",
-  "guide.title": "プロンプト集",
-  "guide.description": "よく使うプロンプトを保存して入力欄に呼び出す",
   "search.label": "保存したプロンプトを検索",
   "search.placeholder": "タイトルまたは本文を検索",
   "new": "お気に入りを追加",
@@ -116,8 +110,6 @@ export const ja = {
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   "type.label": "Favoritos de prompts",
-  "guide.title": "Favoritos de prompts",
-  "guide.description": "Guarda los prompts que reutilizas y vuelve a insertarlos",
   "search.label": "Buscar prompts guardados",
   "search.placeholder": "Buscar título o texto",
   "new": "Nuevo favorito",
@@ -147,8 +139,6 @@ export const es = {
 /** French dictionary, checked against the English keys. */
 export const fr = {
   "type.label": "Favoris de prompts",
-  "guide.title": "Favoris de prompts",
-  "guide.description": "Enregistrez les prompts que vous réutilisez et réinsérez-les",
   "search.label": "Rechercher dans les prompts enregistrés",
   "search.placeholder": "Rechercher un titre ou un texte",
   "new": "Nouveau favori",
@@ -178,8 +168,6 @@ export const fr = {
 /** German dictionary, checked against the English keys. */
 export const de = {
   "type.label": "Prompt-Favoriten",
-  "guide.title": "Prompt-Favoriten",
-  "guide.description": "Häufig genutzte Prompts speichern und wieder einfügen",
   "search.label": "Gespeicherte Prompts durchsuchen",
   "search.placeholder": "Titel oder Text durchsuchen",
   "new": "Neuer Favorit",
@@ -209,8 +197,6 @@ export const de = {
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   "type.label": "Избранные промпты",
-  "guide.title": "Избранные промпты",
-  "guide.description": "Сохраняйте часто используемые промпты и вставляйте их снова",
   "search.label": "Поиск сохранённых промптов",
   "search.placeholder": "Поиск по названию или тексту",
   "new": "Новый промпт",
@@ -240,8 +226,6 @@ export const ru = {
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {
   "type.label": "Prompts favoritos",
-  "guide.title": "Prompts favoritos",
-  "guide.description": "Guarde os prompts que reutiliza e insira-os novamente",
   "search.label": "Pesquisar prompts guardados",
   "search.placeholder": "Pesquisar título ou texto",
   "new": "Novo favorito",

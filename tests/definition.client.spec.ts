@@ -1,6 +1,5 @@
-/** The static tab type and its guide card. */
+/** The static tab type. */
 import { describe, expect, it } from 'vitest'
-import { IconSaveOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
 import { makeTranslate } from './translate.ts'
 import { PROMPT_FAVORITES_ID, PROMPT_FAVORITES_KIND, promptFavoritesDefinition } from '../src/client/definition.tsx'
 import { zh } from '../src/client/locales.ts'
@@ -16,12 +15,8 @@ describe('promptFavoritesDefinition', () => {
     expect(definition.title()).toBe(zh['type.label'])
   })
 
-  it('offers one guide card that opens the page', () => {
-    const [entry] = definition.guide ?? []
-    expect(entry?.id).toBe('saved')
-    expect(entry?.order).toBe(40)
-    expect(entry?.icon).toBe(IconSaveOutlineRegular)
-    expect(entry?.title()).toBe(zh['guide.title'])
-    expect(entry?.description()).toBe(zh['guide.description'])
+  it('contributes no guide card, leaving the start page to its own cards', () => {
+    expect(definition.guide).toBeUndefined()
   })
 })
+

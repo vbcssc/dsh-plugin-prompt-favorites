@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 摘要
 
-把反复使用的提示词存起来，一键取回。插件在右侧 Sidebar 的起始页新增「提示词收藏」页面，与文件、终端、浏览器并列：一份浏览器本地的带标题提示词集合，可按标题或内容搜索，并把选中的提示词写回当前会话的输入框——追加在已有草稿之后，不覆盖它。
+把反复使用的提示词存起来，一键取回。插件在右侧 Sidebar 新增「提示词收藏」页面，从起始页的「更多工具」卡片或 View 标签行的「更多」菜单进入：一份浏览器本地的带标题提示词集合，可按标题或内容搜索，并把选中的提示词写回当前会话的输入框——追加在已有草稿之后，不覆盖它。
 
 这是一个独立插件：它通过已发布的客户端扩展点注册，自带构建，像其它第三方 bundle 一样安装进 profile，不修改 dsh 仓库里的任何东西。
 
@@ -35,12 +35,12 @@ kind: "package-reference"
 <a id="what-it-adds"></a>
 ## 新增了什么
 
-- **标签类型** —— `ctx.sidebarRightTabs.register(...)`，kind 为 `prompt-favorites`，id 为 `dsh-plugin-prompt-favorites`。档位保持默认的 `extension`，因为这个类型属于产品之外。
-- **起始页卡片** —— 一个顺序 40 的入口，因此排在文件（10）、终端（20）、浏览器（30）之后。图标复用共享的保存图标，插件不自带美术资源。
+- **标签类型** —— `ctx.sidebarRightTabs.register(...)`，kind 为 `prompt-favorites`，id 为 `dsh-plugin-prompt-favorites`。档位保持默认的 `extension`，因为这个类型属于产品之外。该类型不贡献起始页卡片，卡片位置留给产品自己的入口。
+- **更多菜单行** —— 起始页 `sidebar.right.tab.guide.actions` 列表与会话 View 标签行 `conversation.session.header.views.actions` 列表里各一项，因此「提示词收藏」同时出现在「更多工具」卡片和 View 标签的「更多」菜单里，而不再单独占一张起始页卡片。图标复用共享的保存图标，插件不自带美术资源。
 - **页面主体** —— 该 id 下键控的 `sidebar.right.pane.tab` 座位，带 dsh 八种发布语言的 `promptFavorites` 字典。
 - **样式表** —— 由插件主体注入、销毁时移除的一个 `<style>` 元素，只使用 shell 的 `--dsw-*` 令牌。独立 bundle 没有 CSS Modules 流水线，所以样式以文本形式随包发布。
 
-插件读取四个服务：`sidebarRightTabs`、`slots`、`locale`、`sessions`。浏览器 bundle 只请求 shell 已携带的基线模块——`react`、`react/jsx-runtime`、`@deepseek-ai/dsh-client-store`、`@deepseek-ai/dsh-client-ui-primitives`——其余全部内联。
+插件读取五个服务：`sidebarRightTabs`、`sidebarRight`、`slots`、`locale`、`sessions`。浏览器 bundle 只请求 shell 已携带的基线模块——`react`、`react/jsx-runtime`、`@deepseek-ai/dsh-client-store`、`@deepseek-ai/dsh-client-ui-primitives`——其余全部内联。
 
 <a id="the-page"></a>
 ## 页面

@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Save the prompts you reuse and get them back in one click. The plugin adds a 提示词收藏 page to the right Sidebar's start page, beside Files, Terminal, and Browser: a browser-local collection of titled prompts, searched by title or text, and written back into the current Session's composer — appended below a draft you already started, never replacing it.
+Save the prompts you reuse and get them back in one click. The plugin adds a 提示词收藏 page to the right Sidebar, opened from the start page's **More tools** card or the View tabs' **More** menu: a browser-local collection of titled prompts, searched by title or text, and written back into the current Session's composer — appended below a draft you already started, never replacing it.
 
 This is a standalone plugin. It registers through the published client extension points, ships its own build, and installs into a profile like any other third-party bundle; nothing in the harness repository changes.
 
@@ -35,12 +35,12 @@ The package declares one bundle patch (`cordis.patch.yml`) with a single row, `p
 <a id="what-it-adds"></a>
 ## What it adds
 
-- **The tab type** — `ctx.sidebarRightTabs.register(...)` with kind `prompt-favorites` and id `dsh-plugin-prompt-favorites`. The band stays at its default, `extension`, because this type ships outside the product.
-- **The guide card** — one entry at order 40, so the start page shows it after Files (10), Terminal (20), and Browser (30). It renders the shared save glyph; the plugin ships no artwork of its own.
+- **The tab type** — `ctx.sidebarRightTabs.register(...)` with kind `prompt-favorites` and id `dsh-plugin-prompt-favorites`. The band stays at its default, `extension`, because this type ships outside the product. The type contributes no guide card, so the start page keeps its own cards.
+- **The More menu rows** — one entry in the start page's `sidebar.right.tab.guide.actions` list and one in the Conversation View tab row's `conversation.session.header.views.actions` list, so 提示词收藏 sits under **More tools** and under the View tabs' **More** menu instead of taking a card of its own. It renders the shared save glyph; the plugin ships no artwork of its own.
 - **The page body** — the keyed `sidebar.right.pane.tab` seat under that id, with the `promptFavorites` dictionaries in the eight languages dsh ships.
 - **The stylesheet** — one `<style>` element injected by the plugin body and removed on disposal, written against the shell's `--dsw-*` tokens. A standalone bundle carries no CSS Modules pipeline, so the sheet travels as text.
 
-The plugin reads four services: `sidebarRightTabs`, `slots`, `locale`, and `sessions`. The browser bundle requests only baseline modules the shell already carries — `react`, `react/jsx-runtime`, `@deepseek-ai/dsh-client-store`, and `@deepseek-ai/dsh-client-ui-primitives` — and everything else is inlined.
+The plugin reads five services: `sidebarRightTabs`, `sidebarRight`, `slots`, `locale`, and `sessions`. The browser bundle requests only baseline modules the shell already carries — `react`, `react/jsx-runtime`, `@deepseek-ai/dsh-client-store`, and `@deepseek-ai/dsh-client-ui-primitives` — and everything else is inlined.
 
 <a id="the-page"></a>
 ## The page
